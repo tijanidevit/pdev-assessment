@@ -48,7 +48,7 @@ class ApplicationQueueTest extends TestCase
 
         $response = $this->getJson(route('roles.applications.index', [
             'roleId' => $role->id,
-            'status' => 'Shortlisted',
+            'status' => 'shortlisted',
         ]));
 
         $response->assertOk()
@@ -62,7 +62,7 @@ class ApplicationQueueTest extends TestCase
 
         $response = $this->getJson(route('roles.applications.index', [
             'roleId' => $role->id,
-            'status' => 'Pending',
+            'status' => 'pending',
         ]));
 
         $response->assertUnprocessable()
@@ -123,7 +123,7 @@ class ApplicationQueueTest extends TestCase
         ]);
 
         $response = $this->patchJson(route('applications.status.update', ['applicationId' => $application->id]), [
-            'status' => 'Pending',
+            'status' => 'pending',
         ]);
 
         $response->assertUnprocessable()

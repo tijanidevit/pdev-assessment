@@ -13,8 +13,10 @@ class RoleController extends Controller
 
     public function index(): JsonResponse
     {
+        $roles = Role::query()->orderBy('title')->get(); // no pagination, since it is a simple task
+
         return $this->successResponse(
-            RoleResource::collection(Role::query()->orderBy('title')->get()),
+            RoleResource::collection($roles),
             'Roles retrieved successfully',
         );
     }

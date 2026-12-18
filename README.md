@@ -22,5 +22,5 @@
 
 ### Delivery considerations
 
-- The backend API and automated checks are in place; the remaining work is primarily frontend integration and final verification.
+- The backend API and automated checks are in place. The remaining work is primarily frontend integration and final verification.
 - The time limit may restrict additional UI polish, which is outside the core requirements.

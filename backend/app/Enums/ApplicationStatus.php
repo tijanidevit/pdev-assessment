@@ -4,7 +4,7 @@ namespace App\Enums;
 
 enum ApplicationStatus: string
 {
-    case New = 'New';
-    case Shortlisted = 'Shortlisted';
-    case Declined = 'Declined';
+    case NEW = 'new';
+    case SHORTLISTED = 'shortlisted';
+    case DECLINED = 'declined';
 }
