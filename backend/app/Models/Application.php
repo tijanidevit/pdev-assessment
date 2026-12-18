@@ -14,7 +14,7 @@ class Application extends Model
     protected $fillable = ['role_id', 'applicant_name', 'status'];
 
     protected $attributes = [
-        'status' => ApplicationStatus::New->value,
+        'status' => ApplicationStatus::NEW->value,
     ];
 
     protected function casts(): array

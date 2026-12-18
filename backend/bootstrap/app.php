@@ -48,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return (new ApiResponse)->errorResponse(
-                config('app.debug') ? $exception->getMessage() : 'An unexpected error occurred.',
+                'An unexpected error occurred.',
                 500,
             );
         });

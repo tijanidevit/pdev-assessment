@@ -47,7 +47,7 @@ class ApplicationController extends Controller
             return $this->errorResponse('Application not found.', 404);
         }
 
-        if ($application->status !== ApplicationStatus::New) {
+        if ($application->status !== ApplicationStatus::NEW) {
             return $this->errorResponse(
                 'Only new applications can receive a decision.',
                 422,

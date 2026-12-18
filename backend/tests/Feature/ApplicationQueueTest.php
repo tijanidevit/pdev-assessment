@@ -43,7 +43,7 @@ class ApplicationQueueTest extends TestCase
         Application::create([
             'role_id' => $role->id,
             'applicant_name' => 'Grace Hopper',
-            'status' => ApplicationStatus::Shortlisted,
+            'status' => ApplicationStatus::SHORTLISTED,
         ]);
 
         $response = $this->getJson(route('roles.applications.index', [
@@ -102,15 +102,15 @@ class ApplicationQueueTest extends TestCase
         ]);
 
         $response = $this->patchJson(route('applications.status.update', ['applicationId' => $application->id]), [
-            'status' => ApplicationStatus::Shortlisted->value,
+            'status' => ApplicationStatus::SHORTLISTED->value,
         ]);
 
         $response->assertOk()
             ->assertJsonPath('success', true)
-            ->assertJsonPath('data.status', ApplicationStatus::Shortlisted->value);
+            ->assertJsonPath('data.status', ApplicationStatus::SHORTLISTED->value);
         $this->assertDatabaseHas('applications', [
             'id' => $application->id,
-            'status' => ApplicationStatus::Shortlisted->value,
+            'status' => ApplicationStatus::SHORTLISTED->value,
         ]);
     }
 
@@ -130,14 +130,14 @@ class ApplicationQueueTest extends TestCase
             ->assertJsonPath('success', false);
         $this->assertDatabaseHas('applications', [
             'id' => $application->id,
-            'status' => ApplicationStatus::New->value,
+            'status' => ApplicationStatus::NEW->value,
         ]);
     }
 
     public function test_missing_application_uses_the_standard_error_response(): void
     {
         $response = $this->patchJson(route('applications.status.update', ['applicationId' => 999]), [
-            'status' => ApplicationStatus::Shortlisted->value,
+            'status' => ApplicationStatus::SHORTLISTED->value,
         ]);
 
         $response->assertNotFound()

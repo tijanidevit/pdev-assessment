@@ -17,10 +17,10 @@ class ApplicationSeeder extends Seeder
         ])->get()->keyBy('title');
 
         $applications = [
-            ['role' => 'Frontend Engineer', 'name' => 'Chinedu Okafor', 'status' => ApplicationStatus::New],
-            ['role' => 'Frontend Engineer', 'name' => 'Mustapha Tijani', 'status' => ApplicationStatus::Shortlisted],
-            ['role' => 'Backend Engineer', 'name' => 'Tunde Adeyemi', 'status' => ApplicationStatus::New],
-            ['role' => 'Backend Engineer', 'name' => 'Ngozi Nwosu', 'status' => ApplicationStatus::Declined],
+            ['role' => 'Frontend Engineer', 'name' => 'Chinedu Okafor', 'status' => ApplicationStatus::NEW],
+            ['role' => 'Frontend Engineer', 'name' => 'Mustapha Tijani', 'status' => ApplicationStatus::SHORTLISTED],
+            ['role' => 'Backend Engineer', 'name' => 'Tunde Adeyemi', 'status' => ApplicationStatus::NEW],
+            ['role' => 'Backend Engineer', 'name' => 'Ngozi Nwosu', 'status' => ApplicationStatus::DECLINED],
         ];
 
         foreach ($applications as $application) {

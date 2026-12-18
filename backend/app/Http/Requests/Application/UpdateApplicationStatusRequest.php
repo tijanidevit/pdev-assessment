@@ -17,8 +17,8 @@ class UpdateApplicationStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::in([
-                ApplicationStatus::Shortlisted->value,
-                ApplicationStatus::Declined->value,
+                ApplicationStatus::SHORTLISTED->value,
+                ApplicationStatus::DECLINED->value,
             ])],
         ];
     }
