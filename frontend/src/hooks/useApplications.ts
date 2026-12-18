@@ -8,18 +8,26 @@ import type {
 
 export function useApplications(roleId: number | null, status: StatusFilter) {
   const [applications, setApplications] = useState<Application[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const requestKey = roleId ? `${roleId}:${status}` : null;
+  const loading = requestKey !== null && loadedKey !== requestKey;
 
   useEffect(() => {
     if (!roleId) return;
     const query = status === "all" ? "" : `?status=${status}`;
+    const currentKey = `${roleId}:${status}`;
     apiRequest<{ applications: Application[] }>(
       `/roles/${roleId}/applications${query}`,
     )
-      .then((data) => setApplications(data.applications))
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((data) => {
+        setApplications(data.applications);
+        setLoadedKey(currentKey);
+      })
+      .catch((err: Error) => {
+        setError(err.message);
+        setLoadedKey(currentKey);
+      });
   }, [roleId, status]);
 
   async function updateStatus(
