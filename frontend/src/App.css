@@ -75,6 +75,28 @@ h2 {
   border: 1px solid #f1c7bd;
   border-radius: 12px;
 }
+.loading-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  color: #1d6655;
+  background: #e8f4ef;
+  border: 1px solid #c9e5d9;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #acd4c4;
+  border-top-color: #1d6655;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 .toolbar {
   gap: 16px;
   padding: 20px;

@@ -7,7 +7,7 @@ import { useRoles } from "./hooks/useRoles";
 import type { Application, StatusFilter } from "./types/application";
 
 function App() {
-  const { roles, error: rolesError } = useRoles();
+  const { roles, loading: rolesLoading, error: rolesError } = useRoles();
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("all");
   const [savingId, setSavingId] = useState<number | null>(null);
@@ -55,18 +55,25 @@ function App() {
           {error}
         </div>
       )}
+      {rolesLoading && (
+        <div className="loading-banner" role="status" aria-live="polite">
+          <span className="spinner" aria-hidden="true" />
+          Loading available roles…
+        </div>
+      )}
       <RoleFilters
         roles={roles}
         roleId={roleId}
         status={selectedStatus}
         onRoleChange={setSelectedRoleId}
         onStatusChange={setSelectedStatus}
+        loading={rolesLoading}
       />
       <ApplicationQueue
         applications={applications}
         roles={roles}
         roleId={roleId}
-        loading={loading}
+        loading={rolesLoading || loading}
         savingId={savingId}
         onDecision={handleDecision}
       />

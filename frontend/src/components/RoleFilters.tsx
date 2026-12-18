@@ -7,6 +7,7 @@ type Props = {
   status: StatusFilter;
   onRoleChange: (id: number) => void;
   onStatusChange: (status: StatusFilter) => void;
+  loading: boolean;
 };
 
 export function RoleFilters({
@@ -15,12 +16,14 @@ export function RoleFilters({
   status,
   onRoleChange,
   onStatusChange,
+  loading,
 }: Props) {
   return (
     <section className="toolbar" aria-label="Application filters">
       <label>
         <span>Open role</span>
         <select
+          disabled={loading}
           value={roleId ?? ""}
           onChange={(event) => onRoleChange(Number(event.target.value))}
         >
@@ -34,6 +37,7 @@ export function RoleFilters({
       <label>
         <span>Application status</span>
         <select
+          disabled={loading}
           value={status}
           onChange={(event) =>
             onStatusChange(event.target.value as StatusFilter)
